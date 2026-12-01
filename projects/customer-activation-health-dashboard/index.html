@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See which customers are reaching first value and which need intervention.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>Customer Activation Health Dashboard | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-activation">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">Activation &amp; support</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>Customer Activation Health Dashboard</h1>
+          <p>See which customers are reaching first value and which need intervention.</p>
+          <ul class="tags" aria-label="Project topics"><li>Adoption</li><li>Time to first payment</li><li>Customer success</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-activation cat-activation" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Activation health</div>
+      <div class="art-body">
+        <div class="art-row"><span>First payment</span><i></i></div>
+        <div class="art-row"><span>Users trained</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>A technical go-live leaves an open question: has the customer started getting value from the product?</p>
+        <h2>How it works</h2><p>Uses onboarding progress, supplier activation, training, the first payment, and recent activity to score adoption and suggest a next action.</p>
+        <h2>Prototype outcome</h2><p>A prioritized list of accounts for customer success, with signals that help distinguish a training gap from a stalled first payment.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>7 · Activation Health</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="customer-activation-health-dashboard" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Compare two synthetic customers and see how the adoption signals affect the score and suggested follow-up.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">First payment stalled</option><option value="1">Customer gaining traction</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-review">
+      <span>Watch · activation health</span><strong>53 / 100</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>Onboarding milestones</strong><span>80%</span></li><li><strong>Suppliers activated</strong><span>18 of 70</span></li><li><strong>Users trained</strong><span>65%</span></li><li><strong>First payment</strong><span>Pending</span></li><li><strong>Days since last activity</strong><span>8</span></li><li><strong>Days since kickoff</strong><span>44</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>Next action</strong><span>Coordinate a first-payment activation workshop</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>An explainable weighted score combines completion, adoption, a first-payment signal, and recent customer activity.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>One row per customer contains onboarding progress, supplier invitation and activation counts, training completion, payment count, days since activity, and days since kickoff. The sample chart uses customer names for labels.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>Weights are 35% milestones, 20% supplier activation, 20% training, 15% first payment, and 10% activity. Healthy starts at 75 and Watch at 50. Intervention rules prioritize inactivity at 14 days, then no payment after 30 days, training below 60%, and supplier activation below 45%.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Streamlit reads a bundled or compatible uploaded CSV with pandas. The Python scorer returns ranked accounts, health bands, and next actions. Plotly charts health against elapsed onboarding time, and CSV export preserves the results.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>A supplied payment count of one or more serves as the first-payment signal. The prototype lacks event timestamps for exact time-to-first-value calculations and uses illustrative health thresholds.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Agree on the first-value event and adoption definitions, use timestamped activity data, and test whether the thresholds and suggested interventions match customer outcomes.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#enterprise-fintech-activation">Accelerating fintech customer activation</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L45-L57" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../customer-onboarding-copilot/" class="next-project"><span>Next project</span>AI Customer Onboarding Copilot</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spot delivery risks early and prioritize the projects that need intervention.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>Implementation Risk Predictor | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-delivery">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">Implementation</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>Implementation Risk Predictor</h1>
+          <p>Spot delivery risks early and prioritize the projects that need intervention.</p>
+          <ul class="tags" aria-label="Project topics"><li>Delivery governance</li><li>Risk scoring</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-abstract-chart cat-delivery" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Delivery risk</div>
+      <div class="art-body">
+        <div class="art-row"><span>High risk</span><i></i></div>
+        <div class="art-row"><span>UAT triage</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>When several implementations are moving at once, status reports can hide the delays, customer dependencies, and defects that threaten a go-live.</p>
+        <h2>How it works</h2><p>Combines milestone delays, blockers, critical issues, customer response time, configuration progress, and UAT results into an explainable risk score.</p>
+        <h2>Prototype outcome</h2><p>A ranked view of project health and specific mitigation actions for an implementation review or escalation.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>1 · Risk Predictor</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="implementation-risk-predictor" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Compare a blocked rollout with an on-track one. The score and proposed actions change with the delivery signals.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">Blocked implementation</option><option value="1">On-track implementation</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-review">
+      <span>High delivery risk</span><strong>85 / 100</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>Milestone delay</strong><span>12 days</span></li><li><strong>Open blockers</strong><span>5</span></li><li><strong>Critical defects</strong><span>2</span></li><li><strong>Customer response</strong><span>8 days</span></li><li><strong>Configuration complete</strong><span>65%</span></li><li><strong>UAT passed</strong><span>60%</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>Escalate critical defects and assign a resolution owner</strong></li><li><strong>Rebaseline delayed milestones with the customer</strong></li><li><strong>Review blockers at a daily standup</strong></li><li><strong>Escalate overdue customer dependencies</strong></li><li><strong>Run targeted UAT defect triage</strong></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>Transparent heuristic scoring ranks projects by their current delivery signals and pairs the ranking with mitigation actions.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>One row per project, with milestone delay in days, open blockers, critical issues, customer response time in days, and configuration and UAT percentages on a 0–100 scale. The chart also uses a project ID.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>Points accumulate for delays, blockers, defects, slow responses after day 3, and configuration or UAT below 80%. The total is capped at 100 and rounded. High starts at 65 and medium at 35. Mitigation actions have separate triggers, such as four open blockers or UAT below 75%.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Streamlit reads the bundled or uploaded CSV with pandas. Python applies scoring row by row. Streamlit presents the sorted table, a Plotly chart, and a CSV export.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>Weights and thresholds are illustrative. The score reflects a point-in-time view and has no calibrated probability of missing go-live.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Validate input ranges and freshness, test weights against historical delivery decisions, and compare thresholds with how implementation owners prioritize interventions.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#enterprise-implementation-recovery">Recovering a high-risk implementation</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L8-L29" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../erp-integration-readiness-analyzer/" class="next-project"><span>Next project</span>ERP Integration Readiness Analyzer</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Triage post-launch issues and prepare a support handoff the next team can use.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>Hypercare &amp; Support Handoff Assistant | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-activation">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">Activation &amp; support</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>Hypercare &amp; Support Handoff Assistant</h1>
+          <p>Triage post-launch issues and prepare a support handoff the next team can use.</p>
+          <ul class="tags" aria-label="Project topics"><li>Hypercare</li><li>Support operations</li><li>Issue triage</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-message cat-activation" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Support routing</div>
+      <div class="art-body">
+        <div class="art-row"><span>ERP integration</span><i></i></div>
+        <div class="art-row"><span>Payments ops</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>In the weeks after go-live, mixed ticket queues and unclear ownership can slow down response and leave open issues out of the support handoff.</p>
+        <h2>How it works</h2><p>Uses issue keywords to suggest a category and routing team, then uses severity to recommend a triage priority.</p>
+        <h2>Prototype outcome</h2><p>A handoff view that groups issues by type, urgency, and suggested owner for the teams taking over customer support.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>10 · Hypercare Handoff</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="hypercare-support-handoff-assistant" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Choose a sample ticket to see the category, team, and urgency the rules assign.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">Critical ERP sync issue</option><option value="1">High-priority payment issue</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-review">
+      <span>Suggested routing team</span><strong>Integration Support</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>Subject</strong><span>Bill sync failed after cutover</span></li><li><strong>Description</strong><span>The integration rejected a batch of approved bills.</span></li><li><strong>Severity</strong><span>Critical</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>Category</strong><span>ERP / Integration</span></li><li><strong>Triage priority</strong><span>Escalate now</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>Keyword classification and severity-based triage produce a support handoff view for post-launch issues.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>Ticket rows include subject, description, and severity. Status is optional and used for the open-issue count when supplied. Severity values use labels such as Critical and High.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>The first matching category in the ordered keyword rules determines the suggested team. Critical tickets are marked Escalate now, High tickets are marked for review within a business day, and other tickets receive standard triage.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Streamlit loads the sample or uploaded ticket CSV with pandas. The Python classifier enriches the rows, Plotly groups tickets by severity and category, and the handoff exports as CSV.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>Keywords can misclassify multi-topic tickets and depend on wording. The app suggests ownership and priority but cannot update a ticket queue or enforce service levels.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Validate routing with labeled historical tickets, confirm severity and queue definitions with support owners, and require approval before transferring ownership.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#erp-integration-resolution">Resolving complex ERP integration issues</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L92-L104" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../implementation-risk-predictor/" class="next-project"><span>Next project</span>Implementation Risk Predictor</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

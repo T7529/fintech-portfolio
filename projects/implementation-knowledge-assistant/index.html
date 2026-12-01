@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find and verify relevant guidance in an implementation playbook.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>Implementation Knowledge Assistant | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-onboarding">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">Onboarding</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>Implementation Knowledge Assistant</h1>
+          <p>Find and verify relevant guidance in an implementation playbook.</p>
+          <ul class="tags" aria-label="Project topics"><li>Knowledge retrieval</li><li>Implementation enablement</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-book cat-onboarding" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Playbook search</div>
+      <div class="art-body">
+        <div class="art-row"><span>NetSuite mapping</span><i></i></div>
+        <div class="art-row"><span>Source excerpt</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>Implementation teams spend time looking across handoff documents for the guidance they need to answer an ERP, UAT, or launch question.</p>
+        <h2>How it works</h2><p>Ranks sections of a synthetic playbook using keyword matches and returns source excerpts that readers can inspect.</p>
+        <h2>Prototype outcome</h2><p>Source text for the delivery team to verify and use when answering common implementation questions.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>9 · Knowledge Assistant</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="implementation-knowledge-assistant" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Select a query to retrieve the highest-ranked section of the sample implementation playbook.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">NetSuite mapping</option><option value="1">Hypercare ownership</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-neutral">
+      <span>Top source excerpt</span><strong>NetSuite mapping</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>Playbook query</strong><span>What should we validate for NetSuite mapping?</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>NetSuite mapping</strong><span>Validate vendor external IDs, subsidiaries, GL accounts, departments, tax codes, posting periods and required integration permissions. Unmapped required fields must be resolved before UAT.</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>Local keyword retrieval returns relevant sections from a bundled Markdown implementation playbook.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>A query is matched against an original demo playbook with sections on discovery, ERP mapping, UAT, go-live, and hypercare.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>Python extracts alphabetic query terms of at least three characters, removes common words, ranks heading-delimited sections by term overlap, and returns up to three excerpts.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Streamlit reads the local Markdown file and displays the Python results in expandable panels. Optional Gemini requests use the retrieved sections as context.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>There is no semantic search or relevance floor in the full-app retrieval. Unrelated sections can rank when nothing matches closely. Users must verify the source text before acting.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Version the playbook, evaluate retrieval with known questions, and test a relevance threshold that can return no result for unsupported queries.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#erp-integration-resolution">Resolving complex ERP integration issues</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L114-L119" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../hypercare-support-handoff-assistant/" class="next-project"><span>Next project</span>Hypercare &amp; Support Handoff Assistant</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

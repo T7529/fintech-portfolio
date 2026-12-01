@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Translate business requirements into traceable UAT scenarios.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>UAT Test Case Generator | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-integration">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">ERP &amp; integrations</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>UAT Test Case Generator</h1>
+          <p>Translate business requirements into traceable UAT scenarios.</p>
+          <ul class="tags" aria-label="Project topics"><li>UAT</li><li>Requirements traceability</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-checklist cat-integration" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Test scenarios</div>
+      <div class="art-body">
+        <div class="art-row"><span>Happy path</span><i></i></div>
+        <div class="art-row"><span>Exception path</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>User acceptance testing can overemphasize happy paths, leaving exception handling and regression coverage unclear.</p>
+        <h2>How it works</h2><p>Generates a happy-path, exception-path, and regression test for each requirement and carries the original requirement ID into each test.</p>
+        <h2>Prototype outcome</h2><p>A draft test inventory that ties execution evidence and sign-off back to business requirements.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>4 · UAT Generator</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="uat-test-case-generator" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Switch the business requirement and see the three generated cases and their expected results.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">Invoice approval requirement</option><option value="1">Duplicate invoice requirement</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-neutral">
+      <span>Test cases generated</span><strong>3</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>Requirement ID</strong><span>AP-04</span></li><li><strong>Business rule</strong><span>Invoices above $5,000 require Finance Director approval</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>AP-04-H · Happy path</strong><span>A $5,001 invoice reaches the Finance Director and posts after approval.</span></li><li><strong>AP-04-E · Exception path</strong><span>An unauthorized user cannot approve the invoice or bypass routing.</span></li><li><strong>AP-04-R · Regression</strong><span>An invoice below the threshold follows its existing approval path.</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>Template-based generation turns each requirement into a traceable set of positive, negative, and regression scenarios.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>The CSV supplies a requirement ID, functional area, and requirement text. IDs should be unique and the text should describe an observable behavior.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>For each row, generate happy-path, exception-path, and regression IDs ending in H, E, and R. Each case retains its source requirement ID, includes draft expected behavior, and starts with a status of Not Run.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Streamlit loads the CSV and the Python generator builds a pandas table for review and export. The Evaluation Lab checks for three cases per requirement and valid requirement links.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>The generator does not execute the tests or verify their coverage. The full-app templates use generic instructions and expected results. The site examples illustrate more specific wording.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Require unique requirement IDs and review each draft with Finance and IT. Attach concrete test data, observed results, and sign-off evidence before using the inventory for launch decisions.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#erp-integration-resolution">Resolving complex ERP integration issues</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L77-L84" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../go-live-readiness-scorecard/" class="next-project"><span>Next project</span>Go-Live Readiness Scorecard</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

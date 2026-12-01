@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Flag incomplete, duplicate, or inconsistent supplier records before enablement.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>Vendor Onboarding Validator | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-onboarding">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">Onboarding</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>Vendor Onboarding Validator</h1>
+          <p>Flag incomplete, duplicate, or inconsistent supplier records before enablement.</p>
+          <ul class="tags" aria-label="Project topics"><li>Supplier enablement</li><li>AP automation</li><li>Data quality</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-mapping cat-onboarding" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Supplier checks</div>
+      <div class="art-body">
+        <div class="art-row"><span>Contact details</span><i></i></div>
+        <div class="art-row"><span>Payment setup</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>Incomplete supplier records and duplicate contacts can create preventable rework during vendor enablement and payment setup.</p>
+        <h2>How it works</h2><p>Checks email format and duplication, tax ID presence, bank country, sample account last four digits, and ACH country cases that need review.</p>
+        <h2>Prototype outcome</h2><p>A supplier exception list for manual review, focused on data quality before enablement.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>8 · Vendor Validator</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="vendor-onboarding-validator" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Compare the exception list before and after correcting two synthetic supplier records.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">Supplier records with exceptions</option><option value="1">Corrected supplier records</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-review">
+      <span>Suppliers requiring review</span><strong>2</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>Northwind Parts</strong><span>ap@northwind.example · US · ACH</span></li><li><strong>Maple Fixture Co.</strong><span>ap@northwind.example · CA · ACH</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>Northwind Parts</strong><span>Duplicate email</span></li><li><strong>Maple Fixture Co.</strong><span>Duplicate email · Missing tax ID · Invalid demo account last four · Missing bank country · Verify ACH availability</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>A supplier-data screen flags contact, completeness, and payment-method exceptions for manual review.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>A CSV supplies email, tax ID, demo bank-account last four digits, bank country, payment method, and supplier country. The checks expect a US country code for the ACH example.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>Flag missing or invalid email addresses, duplicates after case and whitespace normalization, a missing tax ID or bank country, a last-four field without four digits, and ACH for a supplier outside the US.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Pandas loads the supplier fixture or compatible CSV. Python counts normalized email values and evaluates each row. Streamlit displays Pass or Review findings and exports CSV.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>The checks cover presence and format. They do not verify identity, tax validity, sanctions, account ownership, or actual payment eligibility.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Test data-quality checks against approved regional requirements, clarify legitimate shared contacts, and route unresolved exceptions to the appropriate human review.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#enterprise-fintech-activation">Accelerating fintech customer activation</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L59-L75" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../implementation-knowledge-assistant/" class="next-project"><span>Next project</span>Implementation Knowledge Assistant</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

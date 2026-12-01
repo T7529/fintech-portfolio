@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Capture decisions, action items, and open risks from meeting notes.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>Implementation Meeting Assistant | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-delivery">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">Implementation</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>Implementation Meeting Assistant</h1>
+          <p>Capture decisions, action items, and open risks from meeting notes.</p>
+          <ul class="tags" aria-label="Project topics"><li>Meeting notes</li><li>Action tracking</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-message cat-delivery" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Meeting recap</div>
+      <div class="art-body">
+        <div class="art-row"><span>Decisions</span><i></i></div>
+        <div class="art-row"><span>Action items</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>Delivery meetings produce decisions and commitments that can get lost when notes go back to the team as unstructured text.</p>
+        <h2>How it works</h2><p>Extracts lines that signal decisions, actions, or risks from a transcript. The optional AI layer in Streamlit can help summarize ownership and deadlines for review.</p>
+        <h2>Prototype outcome</h2><p>A draft recap with decisions, commitments, and open questions for the project team to verify and follow up on.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>6 · Meeting Assistant</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="implementation-meeting-assistant" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Switch between fictional meetings and see which lines the rules capture in each category.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">ERP design workshop</option><option value="1">Launch readiness review</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-neutral">
+      <span>Recap categories</span><strong>3</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>Decision: subsidiaries will be mapped by external ID.</strong></li><li><strong>Finance will send the updated chart of accounts by Friday.</strong></li><li><strong>Risk: the sandbox role lacks bill-creation permission.</strong></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>Decisions</strong><span>Decision: subsidiaries will be mapped by external ID.</span></li><li><strong>Actions and commitments</strong><span>Decision: subsidiaries will be mapped by external ID. Finance will send the updated chart of accounts by Friday.</span></li><li><strong>Risks and open questions</strong><span>Risk: the sandbox role lacks bill-creation permission.</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>A deterministic extractive pass groups lines from a transcript into decisions, actions, and risks or open questions.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>The text area starts with a fictional transcript and accepts fictional or redacted notes. Meaningful line breaks help the extractor isolate statements.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>Case-insensitive regular expressions identify cues such as agreed, will, or open question. A line can appear in multiple categories when it matches multiple rules.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Python processes the text from a Streamlit text area. The app displays three lists and exports a Markdown recap. Gemini can produce a separate narrative on request.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>The rule-based pass misses implicit commitments and cannot reliably infer the owner, deadline, or meaning of a statement. Recap accuracy depends on transcript quality.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Test against redacted notes labeled by delivery teams, measure missed or misclassified items, and require an owner and due-date review before distributing the recap.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#enterprise-implementation-recovery">Recovering a high-risk implementation</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L106-L112" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../vendor-onboarding-validator/" class="next-project"><span>Next project</span>Vendor Onboarding Validator</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a discovery brief into an implementation plan and identify owners.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>AI Customer Onboarding Copilot | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-onboarding">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">Onboarding</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>AI Customer Onboarding Copilot</h1>
+          <p>Turn a discovery brief into an implementation plan and identify owners.</p>
+          <ul class="tags" aria-label="Project topics"><li>Discovery</li><li>Project planning</li><li>Global payments</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-plan cat-onboarding" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Implementation plan</div>
+      <div class="art-body">
+        <div class="art-row"><span>Discover</span><i></i></div>
+        <div class="art-row"><span>Configure</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>Key decisions and customer responsibilities from discovery calls can be scattered across notes, especially in multi-entity rollouts.</p>
+        <h2>How it works</h2><p>Uses ERP, entity count, payment countries, invoice volume, and scope to populate a phased plan from discovery through hypercare.</p>
+        <h2>Prototype outcome</h2><p>A starting plan with milestones and dependencies that finance, IT, and implementation leads can review together.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>2 · Onboarding Copilot</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="customer-onboarding-copilot" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Switch between two fictional discovery briefs to see how the plan incorporates ERP and rollout scope.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">Multi-entity NetSuite rollout</option><option value="1">Single-entity QuickBooks rollout</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-neutral">
+      <span>Phases in the draft plan</span><strong>5</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>ERP</strong><span>NetSuite</span></li><li><strong>Legal entities</strong><span>3</span></li><li><strong>Payment countries</strong><span>US, GB, DE</span></li><li><strong>Invoices per month</strong><span>8,000</span></li><li><strong>Scope</strong><span>AP automation, global payments, supplier onboarding, ERP integration</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>Discover · week 1</strong><span>Finance confirms 3 legal entities, payment countries, approval flows, and ownership.</span></li><li><strong>Configure · weeks 2–3</strong><span>IT and the implementation lead validate NetSuite connectivity, mapping, permissions, and payment setup.</span></li><li><strong>Validate · weeks 4–5</strong><span>Run UAT for invoice, supplier, payment, and integration workflows.</span></li><li><strong>Launch · week 6</strong><span>Get customer approval, reconcile cutover balances, and coordinate first payment.</span></li><li><strong>Hypercare · weeks 7–8</strong><span>Track issues and adoption. Agree on exit criteria with support.</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>A discovery brief populates a reusable five-phase implementation plan from discovery through hypercare.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>The Streamlit form collects a fictional customer name, ERP, number of legal entities, payment countries, monthly invoice volume, and scope. The brief assumes these selections are already known.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>The plan inserts discovery inputs into a fixed eight-week template and lists dependencies for Finance, IT, and the implementation manager. The ERP choice appears in the configuration task.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Streamlit collects the form values and calls a Python function that returns Markdown. The plan is rendered in the app and available for download. Gemini can review it on request.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>The template uses the same phase durations regardless of scope. It has no critical-path scheduling, resource model, or automatic dependency validation.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Validate phase durations against delivered rollouts. Make dependencies and sign-off criteria configurable, and have Finance, IT, and implementation owners review each draft.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#enterprise-fintech-activation">Accelerating fintech customer activation</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L121-L134" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../uat-test-case-generator/" class="next-project"><span>Next project</span>UAT Test Case Generator</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

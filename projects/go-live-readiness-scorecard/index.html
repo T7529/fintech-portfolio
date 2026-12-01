@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make launch criteria and the go/no-go recommendation visible to reviewers.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>Go-Live Readiness Scorecard | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-delivery">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">Implementation</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>Go-Live Readiness Scorecard</h1>
+          <p>Make launch criteria and the go/no-go recommendation visible to reviewers.</p>
+          <ul class="tags" aria-label="Project topics"><li>Launch governance</li><li>Release readiness</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-gate cat-delivery" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Launch criteria</div>
+      <div class="art-body">
+        <div class="art-row"><span>Configuration</span><i></i></div>
+        <div class="art-row"><span>UAT passed</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>A target launch date can become the decision by default, even with unresolved defects, incomplete training, or weak test coverage.</p>
+        <h2>How it works</h2><p>Scores configuration, UAT, critical defects, training, and blockers against weighted launch criteria. Any critical defect prevents a go recommendation.</p>
+        <h2>Prototype outcome</h2><p>An advisory go/no-go recommendation and a clear list of gaps for the designated business owner to review before signing off.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>5 · Go-Live Scorecard</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="go-live-readiness-scorecard" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>See how a single critical defect changes the recommendation even when the other criteria pass.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">One critical defect open</option><option value="1">All launch criteria met</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-review">
+      <span>No-go · remediation required</span><strong>75 / 100</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>Configuration complete</strong><span>96%</span></li><li><strong>UAT passed</strong><span>94%</span></li><li><strong>Users trained</strong><span>87%</span></li><li><strong>Critical defects</strong><span>1</span></li><li><strong>Open blockers</strong><span>1</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>Configuration at least 90%</strong><span>Pass · 20 points</span></li><li><strong>UAT pass rate at least 90%</strong><span>Pass · 25 points</span></li><li><strong>No critical defects</strong><span>Fail · 25 points</span></li><li><strong>Users trained at least 80%</strong><span>Pass · 15 points</span></li><li><strong>At most one open blocker</strong><span>Pass · 15 points</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>A weighted checklist shows which launch gates pass and how those gates affect the advisory go/no-go decision.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>The full demo starts from a synthetic project and allows what-if edits to configuration completion, UAT pass rate, training completion, critical defects, and open blockers.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>Configuration ≥90% earns 20 points, UAT ≥90% earns 25, zero critical defects earns 25, training ≥80% earns 15, and at most one blocker earns 15. Go requires a score of at least 85 and zero critical defects.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Streamlit loads the chosen project and passes the scenario to a Python scoring function. The function returns the score, recommendation, and criterion table for CSV export.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>The score is advisory. Payment controls, security, reconciliation, and compliance gates require separate validation and designated business-owner approval.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Define who owns each criterion, attach evidence for sign-off, and validate the additional control gates before using the scorecard in a release process.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#enterprise-implementation-recovery">Recovering a high-risk implementation</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L86-L90" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../implementation-meeting-assistant/" class="next-project"><span>Next project</span>Implementation Meeting Assistant</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catch missing mappings and entity gaps before they slow down UAT.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d35">
+  <title>ERP Integration Readiness Analyzer | Tarek Elfelah</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="identity" href="../../" aria-label="Tarek Elfelah portfolio home">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span>Tarek Elfelah<small>Fintech portfolio</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="button button-outline nav-demo" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live suite</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="detail-hero cat-integration">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../#projects">All projects</a><span aria-hidden="true">/</span><span aria-current="page">ERP &amp; integrations</span></nav>
+      <div class="detail-heading">
+        <div>
+          <h1>ERP Integration Readiness Analyzer</h1>
+          <p>Catch missing mappings and entity gaps before they slow down UAT.</p>
+          <ul class="tags" aria-label="Project topics"><li>NetSuite</li><li>Sage Intacct</li><li>QuickBooks Online</li><li>Data validation</li></ul>
+          <a class="technical-jump" href="#technical-details">Technical details</a>
+        </div>
+        <div class="card-art art-mapping cat-integration" aria-hidden="true">
+    <div class="art-window">
+      <div class="art-title"><span></span>Mapping checks</div>
+      <div class="art-body">
+        <div class="art-row"><span>vendor_id</span><i></i></div>
+        <div class="art-row"><span>subsidiary</span><i></i></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </section>
+  <div class="container detail-content">
+    <div>
+      <section class="case-study" aria-label="Project summary">
+        <h2>Business problem</h2><p>A mapping sheet can appear complete until testing reveals missing target fields, empty sample values, or incomplete entity context.</p>
+        <h2>How it works</h2><p>Checks mapping rows for missing required fields and values, inactive mappings, and missing entity or subsidiary context. The same checks support scenarios for NetSuite, Sage Intacct, and QuickBooks Online.</p>
+        <h2>Prototype outcome</h2><p>A field-level review list and a readiness percentage, giving finance and integration teams a concrete remediation list before UAT.</p>
+      </section>
+      <aside class="full-demo">
+        <h2>Full Streamlit demo</h2>
+        <p>In the suite sidebar, select <strong>3 · ERP Readiness</strong>.</p>
+        <a class="button button-ink" href="https://fintech-ai-implementation-suite-nzpjd76ywbjefzqrxzr7hq.streamlit.app/" target="_blank" rel="noopener noreferrer">Open the live suite</a>
+      </aside>
+    </div>
+    <section class="walkthrough" id="example" data-project="erp-integration-readiness-analyzer" aria-labelledby="example-heading">
+      <div class="walkthrough-header">
+        <p class="eyebrow"><span aria-hidden="true"></span> Synthetic data</p>
+        <h2 id="example-heading">Try an example</h2>
+        <p>Compare a four-row NetSuite mapping with missing values to the same mapping after remediation.</p>
+        <label class="scenario-control" for="scenario">Demo scenario
+          <select id="scenario"><option value="0">Mapping with gaps</option><option value="1">Remediated mapping</option></select>
+        </label>
+      </div>
+      <div id="sample-result" aria-live="polite"><div class="example-metric tone-review">
+      <span>Mapping rows passed</span><strong>25%</strong></div>
+    <div class="walkthrough-input"><h3>Sample input</h3><ul><li><strong>vendor_id</strong><span>entityId</span></li><li><strong>subsidiary</strong><span>subsidiary</span></li><li><strong>gl_account</strong><span>Target missing</span></li><li><strong>tax_code</strong><span>taxCode</span></li></ul></div>
+    <div class="walkthrough-output"><h3>Demo output</h3><ul><li><strong>vendor_id</strong><span>Pass</span></li><li><strong>subsidiary</strong><span>Entity context missing</span></li><li><strong>gl_account</strong><span>Required target mapping missing</span></li><li><strong>tax_code</strong><span>Required sample value empty · Mapping inactive</span></li></ul></div></div>
+    </section>
+  </div>
+  <section class="technical-detail container" id="technical-details" aria-labelledby="technical-heading">
+    <div class="section-intro">
+      <h2 id="technical-heading">Technical details</h2>
+      <p>The full Streamlit demo runs the core logic without an API key. Optional Gemini recommendations require a key and an explicit request.</p>
+    </div>
+    <dl class="technical-grid">
+      <div>
+        <dt>Methodology</dt><dd>Rule-based inspection checks a mapping sheet at row level. The readiness percentage is the share of rows that pass every implemented check.</dd>
+      </div><div>
+        <dt>Input assumptions</dt><dd>A CSV supplies source field, target field, required flag, sample value, active flag, and entity context. The required and active flags use yes or no values.</dd>
+      </div><div>
+        <dt>Decision logic</dt><dd>Flag a blank target or sample value on a required row, any row without an active yes flag, and an entity or subsidiary row missing entity context. Rows with one or more findings are marked Review.</dd>
+      </div><div>
+        <dt>Technical architecture</dt><dd>Streamlit loads the mapping CSV into pandas and calls the Python validator. It renders the findings and exports CSV. The separate Evaluation Lab compares flags with labeled anomalies in the synthetic fixture.</dd>
+      </div><div>
+        <dt>Limitations</dt><dd>Inspection is limited to supplied rows. It cannot test connectivity, ERP permissions, target-field validity, or live sync. Fixture precision and recall describe the included synthetic dataset.</dd>
+      </div><div>
+        <dt>Potential production roadmap</dt><dd>Expand tests with blind, expert-labeled mapping examples, then evaluate remediation cost and add ERP-specific checks for schemas and entity context.</dd>
+      </div>
+    </dl>
+    <nav class="technical-links" aria-label="Related case studies and source">
+      <div><p>Related professional case study</p>
+        <ul><li><a href="../../#erp-integration-resolution">Resolving complex ERP integration issues</a></li></ul>
+      </div>
+      <a class="button button-outline" href="https://github.com/T7529/fintech-ai-implementation-suite/blob/main/core.py#L31-L43" target="_blank" rel="noopener noreferrer">View the Python source</a>
+    </nav>
+  </section>
+  <nav class="container detail-nav" aria-label="Project navigation">
+    <a href="../../#projects" class="button button-outline">All projects</a>
+    <a href="../customer-activation-health-dashboard/" class="next-project"><span>Next project</span>Customer Activation Health Dashboard</a>
+  </nav></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tarek Elfelah <span class="footer-divider" aria-hidden="true">/</span> Fintech portfolio</span>
+      <div><a class="" href="https://github.com/T7529/fintech-ai-implementation-suite" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="" href="https://www.linkedin.com/in/tarek-elfelah/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>
